@@ -1,8 +1,7 @@
 import expenzerImage from '../assets/project-images/expenzer.jpg'
 import heartMonitoringImage from '../assets/project-images/heart-monitoring.jpg'
-import resumeAnalyzerImage from '../assets/project-images/resume-analyzer.svg'
 import mapGeneratorImage from '../assets/project-images/map-generator.jpg'
-import devopsWebsiteImage from '../assets/project-images/devops-website.svg'
+import odysseusPortalImage from '../assets/project-images/odysseus-portal.svg'
 
 export const projects = [
   {
@@ -24,15 +23,6 @@ export const projects = [
     accent: 'from-rose-500/30 to-orange-400/30',
   },
   {
-    title: 'AI Resume Analyzer',
-    tagline: 'Resume intelligence platform',
-    description: 'Upload a resume and receive ATS insights, feedback, and keyword-driven suggestions instantly.',
-    tech: ['NLP', 'OpenAI', 'Flask', 'Python'],
-    image: resumeAnalyzerImage,
-    links: { github: 'https://github.com' },
-    accent: 'from-violet-500/30 to-fuchsia-400/30',
-  },
-  {
     title: 'Map Generator',
     tagline: 'Interactive mapping experience',
     description: 'An animated map builder that draws routes, pins locations, and visualizes journeys.',
@@ -42,20 +32,20 @@ export const projects = [
     accent: 'from-emerald-400/30 to-cyan-400/30',
   },
   {
-    title: 'DevOps Website',
-    tagline: 'Deployment pipeline experience',
-    description: 'A responsive platform concept that showcases automated CI/CD and container-based delivery flows.',
-    tech: ['Docker', 'CI/CD', 'GitLab', 'Linux'],
-    image: devopsWebsiteImage,
+    title: 'Odysseus Portal',
+    tagline: 'Modern Full-Stack Portal',
+    description: 'A seamless, full-stack application featuring robust data handling, beautiful responsive UI, and secure integrations.',
+    tech: ['React', 'TypeScript', 'Supabase', 'REST API'],
+    image: odysseusPortalImage,
     links: { github: 'https://github.com' },
-    accent: 'from-sky-400/30 to-indigo-500/30',
+    accent: 'from-blue-500/30 to-indigo-500/30',
   },
 ]
 
 export const skills = [
   {
     title: 'Languages',
-    items: ['Python', 'Java', 'C++', 'JavaScript'],
+    items: ['Python', 'Java', 'C++', 'JavaScript', 'TypeScript'],
   },
   {
     title: 'Frontend',
@@ -63,7 +53,7 @@ export const skills = [
   },
   {
     title: 'Backend',
-    items: ['Flask', 'FastAPI', 'Express'],
+    items: ['Flask', 'FastAPI', 'Express', 'REST API'],
   },
   {
     title: 'AI',
@@ -75,7 +65,7 @@ export const skills = [
   },
   {
     title: 'Database',
-    items: ['MySQL', 'PostgreSQL'],
+    items: ['MySQL', 'PostgreSQL', 'Supabase'],
   },
 ]
 
@@ -93,7 +83,7 @@ export const experience = [
   {
     title: 'Hackathons & Open Source',
     time: '2024–2025',
-    details: 'Shipped prototypes, learned in public, and contributed to collaborative engineering work.',
+    details: 'Secured 9th position in a competitive hackathon. Shipped prototypes, learned in public, and contributed to collaborative engineering work.',
   },
   {
     title: 'Learning Automation',
