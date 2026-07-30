@@ -10,8 +10,7 @@ export const projects = [
     description: 'An intelligent finance assistant that classifies spending and surfaces trends with a beautiful dashboard.',
     tech: ['Python', 'Flask', 'MySQL', 'AI'],
     image: expenzerImage,
-    links: { github: 'https://github.com' },
-    accent: 'from-cyan-400/30 to-indigo-500/30',
+    links: { github: 'https://github.com/adarshmore19/Expenzer' },
   },
   {
     title: 'Heart Monitoring',
@@ -19,8 +18,7 @@ export const projects = [
     description: 'A computer vision system that estimates pulse from facial video using MediaPipe and OpenCV.',
     tech: ['YOLO', 'MediaPipe', 'OpenCV', 'Python'],
     image: heartMonitoringImage,
-    links: { github: 'https://github.com' },
-    accent: 'from-rose-500/30 to-orange-400/30',
+    links: { github: 'https://github.com/adarshmore19/Contactless-Cardiac-Monitoring-using-rPPG' },
   },
   {
     title: 'Map Generator',
@@ -28,8 +26,7 @@ export const projects = [
     description: 'An animated map builder that draws routes, pins locations, and visualizes journeys.',
     tech: ['React', 'Framer Motion', 'JavaScript', 'Vite'],
     image: mapGeneratorImage,
-    links: { github: 'https://github.com' },
-    accent: 'from-emerald-400/30 to-cyan-400/30',
+    links: { github: 'https://github.com/bunnerman/MapGen-Project' },
   },
   {
     title: 'Odysseus Portal',
@@ -37,8 +34,7 @@ export const projects = [
     description: 'A seamless, full-stack application featuring robust data handling, beautiful responsive UI, and secure integrations.',
     tech: ['React', 'TypeScript', 'Supabase', 'REST API'],
     image: odysseusPortalImage,
-    links: { github: 'https://github.com' },
-    accent: 'from-blue-500/30 to-indigo-500/30',
+    links: { github: 'https://github.com/adarshmore19/odysseus' },
   },
 ]
 
