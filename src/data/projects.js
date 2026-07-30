@@ -78,7 +78,7 @@ export const experience = [
   },
   {
     title: 'Hackathons & Open Source',
-    time: '2024–2025',
+    time: '2024 - Ongoing',
     details: 'Secured 9th position in a competitive hackathon. Shipped prototypes, learned in public, and contributed to collaborative engineering work.',
   },
   {
