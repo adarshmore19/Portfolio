@@ -268,6 +268,18 @@ body {
   outline-offset: 2px;
 }
 
+/* Custom glowing star cursor (fine pointers only) */
+html.has-star-cursor,
+html.has-star-cursor * {
+  cursor: none !important;
+}
+
+html.has-star-cursor input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']),
+html.has-star-cursor textarea,
+html.has-star-cursor [contenteditable='true'] {
+  cursor: text !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mist-drift {
     animation: none !important;

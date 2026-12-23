@@ -16,6 +16,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FloatingDock from './components/FloatingDock';
 import CommandPalette from './components/CommandPalette';
+import StarCursor from './components/StarCursor';
 import { SoundProvider } from './context/SoundContext';
 import { SPRING } from './utils/motion';
 
@@ -99,6 +100,7 @@ function PortfolioContent() {
 
   return (
     <div className="relative min-h-screen text-[var(--fg)] overflow-x-clip">
+      <StarCursor />
       <BackgroundSystem />
 
       <CinematicIntro active={!introDone} onComplete={() => setIntroDone(true)} />
