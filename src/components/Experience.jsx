@@ -1,26 +1,159 @@
-import { motion } from 'framer-motion'
-import { experience } from '../data/projects'
+import { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { projectTechExperience } from '../data/projects';
+import SectionHeader from './ui/SectionHeader';
+import { sound } from '../utils/audio';
+import { fadeUpVariants, staggerContainerVariants, VIEWPORT_ONCE } from '../utils/motion';
 
+/**
+ * Engineering Experience & Technology:
+ * Minimal hairline timeline ledger mapping projects to verified technologies
+ * without duplicating Featured Project descriptions.
+ */
 export default function Experience() {
+  const reduced = useReducedMotion();
+  const [activeTech, setActiveTech] = useState(null);
+
+  const uniqueTechs = useMemo(() => {
+    const counts = new Map();
+    projectTechExperience.forEach((entry) => {
+      entry.technologies.forEach((tech) => {
+        counts.set(tech, (counts.get(tech) || 0) + 1);
+      });
+    });
+    return Array.from(counts.entries())
+      .filter(([, count]) => count > 1)
+      .map(([name]) => name);
+  }, []);
+
   return (
-    <section id="experience" className="bg-zinc-50 px-6 py-32 sm:px-8 lg:px-10">
-      <div className="mx-auto max-w-5xl">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} className="mb-16 space-y-4">
-          <h2 className="text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">Experience</h2>
-          <p className="text-lg text-zinc-500">A timeline of learning, building, and shipping.</p>
-        </motion.div>
-        <div className="space-y-12">
-          {experience.map((item) => (
-            <motion.div key={item.title} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.2 }} className="flex flex-col gap-4 border-l-2 border-indigo-200 pl-6 md:flex-row md:items-baseline md:justify-between md:border-l-0 md:border-t-2 md:pl-0 md:pt-6">
-              <div className="max-w-2xl">
-                <h3 className="text-2xl font-bold text-zinc-900">{item.title}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-zinc-600">{item.details}</p>
-              </div>
-              <span className="font-mono text-sm font-medium text-indigo-600">{item.time}</span>
-            </motion.div>
-          ))}
-        </div>
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="py-16 sm:py-24 border-t border-[var(--fg-line)]"
+    >
+      <SectionHeader
+        tag="// 02. Engineering Experience & Technology"
+        title="Technology Across Builds"
+        accentWord="Across"
+        headingId="experience-heading"
+        subtitle="Chronological project-to-technology mapping across repositories—periods, ownership scope, and shared production stacks."
+      />
+
+      {/* Shared Stack Filter Strip */}
+      <div className="flex flex-wrap items-center gap-2 mb-8">
+        <span className="font-mono text-[11px] text-[var(--fg-dim)] mr-1">
+          Trace stack:
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            sound.playClick();
+            setActiveTech(null);
+          }}
+          className={`px-3 py-1 rounded-full font-mono text-[11px] border transition-colors ${
+            activeTech === null
+              ? 'border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)] font-medium'
+              : 'border-[var(--fg-line)] bg-[rgba(14,23,34,0.4)] text-[var(--fg-muted)] hover:text-[var(--fg)]'
+          }`}
+        >
+          All ({projectTechExperience.length})
+        </button>
+        {uniqueTechs.map((tech) => {
+          const isSelected = activeTech === tech;
+          return (
+            <button
+              key={tech}
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setActiveTech(isSelected ? null : tech);
+              }}
+              className={`px-3 py-1 rounded-full font-mono text-[11px] border transition-colors ${
+                isSelected
+                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-soft)] text-[var(--fg)] font-medium'
+                  : 'border-[var(--fg-line)] bg-[rgba(14,23,34,0.4)] text-[var(--fg-muted)] hover:text-[var(--fg)]'
+              }`}
+            >
+              {tech}
+            </button>
+          );
+        })}
       </div>
+
+      {/* Minimal Timeline Ledger (no boxed card grid) */}
+      <motion.div
+        variants={staggerContainerVariants(0.06)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+        className="relative pl-5 sm:pl-7 border-l border-[var(--fg-line-strong)] divide-y divide-[var(--fg-line)]"
+      >
+        {projectTechExperience.map((entry) => {
+          const matchesFilter = !activeTech || entry.technologies.includes(activeTech);
+          return (
+            <motion.article
+              key={entry.id}
+              variants={fadeUpVariants(reduced, 14)}
+              className={`group relative py-6 first:pt-2 last:pb-2 grid gap-4 md:grid-cols-12 md:items-center transition-opacity duration-200 ${
+                matchesFilter ? 'opacity-100' : 'opacity-35'
+              }`}
+            >
+              {/* Timeline Node Marker */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-[25px] sm:-left-[33px] top-7 group-first:top-3 h-2.5 w-2.5 rounded-full border border-[var(--bg)]"
+                style={{ backgroundColor: entry.accent }}
+              />
+
+              {/* Left: Period & Category */}
+              <div className="md:col-span-3 space-y-1 font-mono">
+                <span className="text-xs text-[var(--fg)] block">{entry.period}</span>
+                <span
+                  className="text-[10.5px] uppercase tracking-wider block"
+                  style={{ color: entry.accent }}
+                >
+                  {entry.category}
+                </span>
+              </div>
+
+              {/* Middle: Project Title & Ownership */}
+              <div className="md:col-span-4 space-y-0.5">
+                <h3 className="font-sans text-xl font-light tracking-tight text-[var(--fg)]">
+                  {entry.project}
+                </h3>
+                <p className="font-mono text-[11px] text-[var(--fg-dim)]">
+                  {entry.ownership}
+                </p>
+              </div>
+
+              {/* Right: Interactive Tech Pills */}
+              <div className="md:col-span-5 flex flex-wrap gap-1.5">
+                {entry.technologies.map((tech) => {
+                  const isHighlighted = activeTech === tech;
+                  return (
+                    <button
+                      key={tech}
+                      type="button"
+                      onClick={() => {
+                        sound.playHover();
+                        setActiveTech(isHighlighted ? null : tech);
+                      }}
+                      className={`font-mono text-[10.5px] px-2.5 py-1 rounded-full border transition-colors ${
+                        isHighlighted
+                          ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-soft)] text-[var(--fg)] font-medium'
+                          : 'border-[var(--fg-line)] bg-[rgba(14,23,34,0.45)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--fg-line-strong)]'
+                      }`}
+                    >
+                      {tech}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.article>
+          );
+        })}
+      </motion.div>
     </section>
-  )
+  );
 }
